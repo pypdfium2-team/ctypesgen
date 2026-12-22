@@ -27,9 +27,7 @@ class _Loader:
         if cls._CONSIDER_LINK:
             lpath_link = lpath.with_suffix(cls._CONSIDER_LINK)
             if lpath_link.exists():
-                lpath = Path(lpath_link.read_text().strip())
-                if lpath.exists():
-                    return lpath
+                return Path(lpath_link.read_text().strip())
     
     @classmethod
     def get_library(cls, name, dllclass, libpaths, search_sys):
