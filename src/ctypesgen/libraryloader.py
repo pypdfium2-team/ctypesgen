@@ -21,9 +21,7 @@ class _Loader:
     def _resolve_lpath(cls, lpath, name):
         if not lpath.is_absolute():
             lpath = (Path(__file__).parent / lpath).resolve(strict=False)
-        lpath = lpath.parent / lpath.name.format(
-            prefix=cls._PREFIX, name=name, suffix=cls._SUFFIX,
-        )
+        lpath = lpath.parent / lpath.name.format(prefix=cls._PREFIX, name=name, suffix=cls._SUFFIX)
         if lpath.exists():
             return lpath
         if cls._CONSIDER_LINK:
